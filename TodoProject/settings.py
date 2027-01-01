@@ -73,15 +73,18 @@ WSGI_APPLICATION = 'TodoProject.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
+import os
+from dotenv import load_dotenv
+import dj_database_url
+
+load_dotenv()
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'todo_db',
-        'USER': 'postgres',
-        'PASSWORD': '12345',  # sửa lại đúng mật khẩu
-        'HOST': '127.0.0.1',
-        'PORT': '5432',
-    }
+    'default': dj_database_url.config(
+        conn_max_age=300,
+        conn_health_checks=True,
+        disable_server_side_cursors=True,
+    )
 }
 
 
